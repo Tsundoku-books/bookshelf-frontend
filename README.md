@@ -1,6 +1,6 @@
 # BookShelf Frontend
 
-[![Deploy to GitHub Pages](https://github.com/bookshelf-web/bookshelf-frontend/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/bookshelf-web/bookshelf-frontend/actions/workflows/deploy-pages.yml)
+[![Deploy to GitHub Pages](https://github.com/Tsundoku-books/bookshelf-frontend/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/Tsundoku-books/bookshelf-frontend/actions/workflows/deploy-pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
@@ -8,7 +8,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
 
 Single-page web app for managing a personal book library. It is the client for
-the [BookShelf API](https://github.com/bookshelf-web/bookshelf-api).
+the [BookShelf API](https://github.com/Tsundoku-books/bookshelf-api).
 
 **Live demo:** <https://tsundoku-books.github.io/bookshelf-frontend/>
 
@@ -73,13 +73,13 @@ the [BookShelf API](https://github.com/bookshelf-web/bookshelf-api).
 ### Prerequisites
 
 - Node.js 20+
-- A running instance of the [BookShelf API](https://github.com/bookshelf-web/bookshelf-api)
+- A running instance of the [BookShelf API](https://github.com/Tsundoku-books/bookshelf-api)
   (local, see its README, or the hosted demo)
 
 ### Installation
 
 ```bash
-git clone https://github.com/bookshelf-web/bookshelf-frontend.git
+git clone https://github.com/Tsundoku-books/bookshelf-frontend.git
 cd bookshelf-frontend
 npm install
 npm run dev
