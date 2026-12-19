@@ -1,5 +1,6 @@
 import js from '@eslint/js'
 import globals from 'globals'
+import i18next from 'eslint-plugin-i18next'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
@@ -24,5 +25,11 @@ export default defineConfig([
     // shadcn primitives and the auth context export helpers next to components.
     files: ['src/components/ui/**', 'src/contexts/**'],
     rules: { 'react-refresh/only-export-components': 'off' },
+  },
+  {
+    files: ['src/pages/**/*.tsx', 'src/components/**/*.tsx'],
+    ignores: ['src/components/ui/**', '**/*.test.tsx'],
+    plugins: { i18next },
+    rules: { 'i18next/no-literal-string': ['error', { mode: 'jsx-text-only' }] },
   },
 ])
