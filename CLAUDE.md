@@ -20,28 +20,15 @@ The project is intentionally **pre-1.0**.
 
 ## Layout
 
-```
-src/
-  pages/         one component per route — Login, Register, Dashboard, Account, CompanyForm, Store, Cart, Orders, Order, Sell, AdminCompanies, AdminMarketplace
-  components/     shared components; components/ui/ is reserved for shadcn primitives
-                 BookModal, DeleteConfirmModal, LanguageSwitcher
-  contexts/      AuthContext — { user, token, roles, hasRole, login, register, applySession, logout, isAuthenticated }
-  hooks/         useBookLibrary (list + stats + optimistic status), useTheme
-  services/      api.ts (shared axios instance) + <feature>.service.ts (typed calls)
-  lib/           apiError.ts (backend error -> localized message), utils.ts (cn)
-  i18n/          index.ts (init) + locales/{pt-BR,en}.ts
-  types/         auth.ts, book.ts — mirror the API response shapes
-  @types/        ambient d.ts (react-i18next translation-key typing)
-  App.tsx        routes only
-  main.tsx       providers (QueryClient, BrowserRouter basename, AuthProvider); imports ./i18n
-public/          404.html — SPA-routing fallback for GitHub Pages
-```
+- `src/components/ui/` is reserved for shadcn primitives.
+- `src/types/` mirror the API response shapes.
 
 ## Conventions (follow these when changing code)
 
 - **i18n:** never hardcode UI text. Add the key to `src/i18n/locales/pt-BR.ts`
   (source of truth) **and** `en.ts` (typed `: typeof ptBR`, so the build breaks
-  if a key is missing). In components use `useTranslation()` → `t('ns.key')`. See
+  if a key is missing). In components use `useTranslation()` → `t('ns.key')`. ESLint
+  (`i18next/no-literal-string`) rejects literal JSX text in `pages/` and `components/`. See
   the `i18n` skill.
 - **`data-testid`:** every interactive or asserted element gets one, in
   `kebab-case`; list items use `name-${id}` (e.g. `book-item-${book.id}`).
@@ -132,10 +119,3 @@ the Actions tab (`workflow_dispatch`). See the `deploy` skill.
 - The dev server and E2E builds serve from `/`; the `/bookshelf-frontend/` base applies only when
   `GITHUB_PAGES=true` (set by the deploy workflow).
 - To exercise real data, run `bookshelf-api` separately or point `VITE_API_URL` at the Render URL.
-
-## Skills
-
-- `add-feature` — add a screen / component / service the way this codebase layers it
-- `i18n` — add or change translation keys, add a language
-- `api-integration` — the axios instance, service pattern, and error contract
-- `deploy` — GitHub Pages build & deploy, and verifying the live site
