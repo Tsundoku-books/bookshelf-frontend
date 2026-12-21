@@ -16,8 +16,6 @@ This repo is part of a **test-automation portfolio**: end-to-end suites
 (Playwright, Robot Framework) live in their own repos and drive this UI through
 `data-testid` attributes — treat those attributes as a public contract.
 
-The project is intentionally **pre-1.0**.
-
 ## Layout
 
 - `src/components/ui/` is reserved for shadcn primitives.
@@ -50,8 +48,8 @@ The project is intentionally **pre-1.0**.
 - **Style:** `.tsx` files (pages, components) use **no semicolons**, single
   quotes, 2-space indent — match `App.tsx`. `src/services/*` and `src/types/*`
   use semicolons. Match the file you are editing.
-- **Imports:** the `@/` alias resolves in Vite but **not** in `tsc` (no `paths`
-  in tsconfig). Prefer relative imports in new files so `npx tsc -b` stays usable.
+- **Imports:** the `@/` alias maps to `src/` in both Vite and `tsc`
+  (`tsconfig.app.json`). The code uses relative imports; match the file you edit.
 - **Roles:** accounts hold combinable roles (`reader`, `buyer`, `seller`, `admin`) carried in the JWT.
   Guard routes with `RequireAuth`/`RequireRole` (`components/RouteGuards.tsx`) and read them with
   `useAuth().hasRole()`. A role change returns a fresh token: pass it to `applySession()`. Readers land on

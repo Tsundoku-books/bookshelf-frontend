@@ -16,12 +16,11 @@ Deploy is automatic: `.github/workflows/deploy-pages.yml` runs on every push to
 
 ```
 push to master
-  → build job: npm ci → npm run build (env: VITE_API_URL from repo Variable) → upload dist/
+  → build job: npm ci → lint → typecheck → test:coverage → npm run build (env: VITE_API_URL from repo Variable) → upload dist/
   → deploy job: actions/deploy-pages
 ```
 
-There is **no lint / test / typecheck** step. `npm run build` (`tsc` no-op +
-`vite build`) is the only gate — if it builds, it ships. Keep it green.
+A failing lint, typecheck, test or build step blocks the deploy.
 
 ## `VITE_API_URL`
 
@@ -55,8 +54,7 @@ Pages source is **"GitHub Actions"** (`build_type: workflow`), so the live site 
 whatever the last `deploy-pages.yml` run published. To deploy without a code push:
 Actions tab → "Deploy to GitHub Pages" → **Run workflow** (`workflow_dispatch`).
 
-The `npm run deploy` script and the `gh-pages` branch are **inert** now — Pages no
-longer serves that branch. Leave the script alone or delete it; don't rely on it.
+Pages does not serve the `gh-pages` branch; don't deploy through it.
 
 ## Verify a deploy
 

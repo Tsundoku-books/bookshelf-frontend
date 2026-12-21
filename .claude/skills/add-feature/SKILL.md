@@ -15,8 +15,8 @@ error) are the most complete.
 ## 1. Decide where it lives
 
 - **New route** → a component in `src/pages/`, one component per route. Register
-  it in `src/App.tsx` inside `<Routes>`, guarding with `isAuthenticated` the same
-  way the existing routes do.
+  it in `src/App.tsx` inside `<Routes>`, guarded with `RequireAuth` / `RequireRole`
+  (`components/RouteGuards.tsx`) like the existing routes.
 - **Reusable piece of UI** → `src/components/`. `src/components/ui/` is reserved
   for shadcn/Radix primitives — do not put feature components there.
 - **New backend call** → a method on the matching `src/services/<feature>.service.ts`
@@ -41,15 +41,14 @@ error) are the most complete.
 
 ## 3. Page / component
 
-- Function component, hooks. Copy the state pattern from `DashboardPage`:
-  `loading`, `error`, data state; load in `useEffect`; a `loadData` you can call
-  again after a mutation.
+- Function component, hooks. Load server data in a custom hook in `src/hooks`
+  that calls the service, as `DashboardPage` does with `useBookLibrary`.
 - **Every user-facing string** comes from `t('...')` — see step 5. No literals in
   JSX, `placeholder`, `aria-label`, `title`, or `alt`.
 - **Every interactive / asserted element** gets a `data-testid` (step 6).
 - `.tsx` files use no semicolons, single quotes, 2-space indent.
-- Keep the visual system: Tailwind utility classes, the existing gradient / card
-  / rounded-2xl language, `Button` from `src/components/ui/button`.
+- Keep the visual system: `design-system/` semantic tokens and `ts-*` classes
+  (see `design-system/README.md`), `Button` from `src/components/ui/button`.
 
 ## 4. Errors
 
@@ -91,8 +90,9 @@ error) are the most complete.
 ## 7. Verify
 
 ```
-npm run build          # tsc no-op + vite build — the real gate
-npx tsc -b             # type check; ignore the 4 known pre-existing errors
+npm run lint
+npm test
+npm run build          # tsc -b + vite build
 ```
 
 Then `npm run dev` and click through the flow: both languages via the

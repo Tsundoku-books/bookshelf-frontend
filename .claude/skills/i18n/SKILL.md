@@ -34,9 +34,8 @@ boundary is needed.
 
 ## Adding or changing a string
 
-1. Pick a namespace: `common` (shared: appName, email, password, cancel…),
-   `language`, `login`, `register`, `dashboard`, `bookForm`, `deleteBook`,
-   `apiErrors`. Add a new top-level namespace for a new feature area.
+1. Pick a namespace from the top-level keys of `pt-BR.ts` (`common` for shared
+   words). Add a new top-level namespace for a new feature area.
 2. Add the key to `pt-BR.ts`, then the matching key to `en.ts`. Keep the objects
    in the same order.
 3. Use it: `const { t } = useTranslation()` then `t('dashboard.subtitle')`.

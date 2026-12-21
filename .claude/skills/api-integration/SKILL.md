@@ -35,7 +35,7 @@ deployed on Render). This app never talks to it except through the service layer
 - These files use semicolons and single quotes.
 - Types live in `src/types/<feature>.ts` and **mirror the API responses exactly**.
 
-## Response envelopes (unchanged contract)
+## Response envelopes
 
 | Kind | Shape |
 |---|---|
@@ -46,9 +46,7 @@ deployed on Render). This app never talks to it except through the service layer
 | auth | `{ message, token, user }` |
 | delete | `200 { message }` |
 
-Pagination defaults: `page=1`, `limit=10`. `booksService.getBooks()` is currently
-called with no params, so the dashboard only shows the first 10 — wire params
-through if you build pagination UI.
+Pagination defaults: `page=1`, `limit=10`.
 
 ## Error contract
 
@@ -58,10 +56,8 @@ Every error response body is:
 { "error": "message in English", "code": "SCREAMING_SNAKE_CASE", "details": [ { "path": "...", "message": "..." } ] }
 ```
 
-`details` is present only for `VALIDATION_ERROR`. Known codes: `VALIDATION_ERROR`,
-`INVALID_CREDENTIALS`, `EMAIL_ALREADY_REGISTERED`, `ISBN_ALREADY_REGISTERED`,
-`BOOK_NOT_FOUND`, `TOKEN_MISSING`, `TOKEN_MALFORMED`, `INVALID_TOKEN`,
-`ROUTE_NOT_FOUND`, `CONFLICT`, `INTERNAL_ERROR`.
+`details` is present only for `VALIDATION_ERROR`. The known codes are the
+`apiErrors.*` keys in the locale files.
 
 ### Handling it — `src/lib/apiError.ts`
 
