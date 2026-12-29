@@ -117,3 +117,7 @@ the Actions tab (`workflow_dispatch`). See the `deploy` skill.
 - The dev server and E2E builds serve from `/`; the `/bookshelf-frontend/` base applies only when
   `GITHUB_PAGES=true` (set by the deploy workflow).
 - To exercise real data, run `bookshelf-api` separately or point `VITE_API_URL` at the Render URL.
+
+## Board
+
+Work is tracked in the Dandori project `TSD`, shared by the API and the frontend. Every card gets an `epic` saying where it lands: `API`, `Frontend` or `API + Frontend`.
